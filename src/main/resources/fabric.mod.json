@@ -1,6 +1,24 @@
-"name": "Edible Stairs",
-"description": "Makes every stair block in Minecraft edible.",
-"authors": [
-  "squiddos-disciple"
-],
-"license": "MIT",
+{
+	"schemaVersion": 1,
+	"id": "edible-stairs",
+	"version": "${version}",
+	"name": "Edible Stairs",
+	"description": "Makes every stair block in Minecraft edible.",
+	"authors": [
+		"squiddos-disciple"
+	],
+	"license": "MIT",
+	"icon": "assets/edible-stairs/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"edible_stairs.EdibleStairs"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.5",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
