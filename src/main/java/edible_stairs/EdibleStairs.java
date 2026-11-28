@@ -1,4 +1,4 @@
-package com.ediblestairs;
+package edible_stairs;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
@@ -25,3 +25,4 @@ public class EdibleStairs implements ModInitializer {
         });
     }
 }
+
