@@ -2,30 +2,26 @@ package com.ediblestairs;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.minecraft.block.StairsBlock;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ConsumableComponents;
-import net.minecraft.component.type.FoodComponent;
-import net.minecraft.item.BlockItem;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.level.block.StairBlock;
 
 public class EdibleStairs implements ModInitializer {
     @Override
     public void onInitialize() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
             context.modify(
-                item -> item instanceof BlockItem blockItem && blockItem.getBlock() instanceof StairsBlock,
+                item -> item instanceof BlockItem blockItem && blockItem.getBlock() instanceof StairBlock,
                 (builder, item) -> {
-                    builder.add(DataComponentTypes.FOOD, new FoodComponent.Builder()
+                    builder.set(DataComponents.FOOD, new FoodProperties.Builder()
                         .nutrition(4)
                         .saturationModifier(0.6f)
                         .build());
-                    builder.add(DataComponentTypes.CONSUMABLE, ConsumableComponents.food().build());
+                    builder.set(DataComponents.CONSUMABLE, Consumables.DEFAULT_FOOD);
                 }
             );
         });
     }
-}
-	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-	}
 }
