@@ -1,29 +1,30 @@
-package edible_stairs;
+package com.ediblestairs;
 
 import net.fabricmc.api.ModInitializer;
-
-import net.minecraft.resources.ResourceLocation;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.minecraft.block.StairsBlock;
+import net.minecraft.component.DataComponentTypes;
+import net.minecraft.component.type.ConsumableComponents;
+import net.minecraft.component.type.FoodComponent;
+import net.minecraft.item.BlockItem;
 
 public class EdibleStairs implements ModInitializer {
-	public static final String MOD_ID = "edible-stairs";
-
-	// This logger is used to write text to the console and the log file.
-	// It is considered best practice to use your mod id as the logger's name.
-	// That way, it's clear which mod wrote info, warnings, and errors.
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
-	@Override
-	public void onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
-
-		LOGGER.info("Hello Fabric world!");
-	}
-
+    @Override
+    public void onInitialize() {
+        DefaultItemComponentEvents.MODIFY.register(context -> {
+            context.modify(
+                item -> item instanceof BlockItem blockItem && blockItem.getBlock() instanceof StairsBlock,
+                (builder, item) -> {
+                    builder.add(DataComponentTypes.FOOD, new FoodComponent.Builder()
+                        .nutrition(4)
+                        .saturationModifier(0.6f)
+                        .build());
+                    builder.add(DataComponentTypes.CONSUMABLE, ConsumableComponents.food().build());
+                }
+            );
+        });
+    }
+}
 	public static ResourceLocation id(String path) {
 		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
 	}
